@@ -87,11 +87,11 @@ else:
         
         # 根据用户选择的类型绘制图表
         if chart_type == "折线图":
-            st.line_chart(plot_df, color=["#ff4b4b"] if metric == "年平均气温(℃)" else ["#1f77b4"])
+            st.line_chart(plot_df)
         elif chart_type == "柱状图":
-            st.bar_chart(plot_df, color=["#ff4b4b"] if metric == "年平均气温(℃)" else ["#1f77b4"])
+            st.bar_chart(plot_df)
         elif chart_type == "面积图":
-            st.area_chart(plot_df, color=["#ff4b4b"] if metric == "年平均气温(℃)" else ["#1f77b4"])
+            st.area_chart(plot_df)
         
         st.write("") # 加个空行美观一点
 
