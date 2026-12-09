@@ -110,3 +110,39 @@ st.download_button(
 
 with st.expander("🔍 点击查看原始数据表"):
     st.dataframe(filtered_df, use_container_width=True, hide_index=True)
+# ================= 7. 自动生成研究结论 =================
+st.divider()
+st.subheader("📝 数据自动分析结论")
+
+# 获取起止年份和数据
+start_year = int(year_range[0])
+end_year = int(year_range[1])
+start_temp = filtered_df["年平均气温(℃)"].iloc[0]
+end_temp = filtered_df["年平均气温(℃)"].iloc[-1]
+temp_diff = end_temp - start_temp
+mean_temp = filtered_df["年平均气温(℃)"].mean()
+
+# 获取降水最大值所在的年份
+max_precip_row = filtered_df.loc[filtered_df["年降水量(mm)"].idxmax()]
+max_precip_year = int(max_precip_row["年份"])
+max_precip_val = max_precip_row["年降水量(mm)"]
+mean_precip = filtered_df["年降水量(mm)"].mean()
+
+# 判断趋势词汇
+if temp_diff > 0.5:
+    trend_text = "呈现较为明显的**上升（变暖）**趋势"
+elif temp_diff > 0:
+    trend_text = "呈现**轻微上升**趋势"
+elif temp_diff < -0.5:
+    trend_text = "呈现较为明显的**下降（变冷）**趋势"
+else:
+    trend_text = "呈现**轻微下降**趋势"
+
+# 用 Markdown 格式写出这段话，并放在一个带背景色的框里
+summary_text = f"""
+根据所选时段（**{start_year}年 — {end_year}年**）的邯郸气象数据，分析结论如下：
+
+1. **气温变化**：该时段内，邯郸市年平均气温为 **{mean_temp:.2f} ℃**。从期初（{start_year}年）到期末（{end_year}年），气温累计变化了 **{temp_diff:+.2f} ℃**，整体{trend_text}。
+2. **降水特征**：该时段内，年平均降水量为 **{mean_precip:.1f} mm**。其中，降水量最高出现在 **{max_precip_year}年**，达到了 **{max_precip_val:.1f} mm**，表现出明显的年际波动特征。
+"""
+st.success(summary_text)
