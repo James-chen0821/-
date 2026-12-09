@@ -130,11 +130,11 @@ mean_precip = filtered_df["年降水量(mm)"].mean()
 
 # 判断趋势词汇
 if temp_diff > 0.5:
-    trend_text = "呈现较为**明显的上升（变暖）**趋势"
+    trend_text = "呈现较为**明显的上升**（变暖）趋势"
 elif temp_diff > 0:
     trend_text = "呈现**轻微上升**趋势"
 elif temp_diff < -0.5:
-    trend_text = "呈现较为**明显的下降（变冷）**趋势"
+    trend_text = "呈现较为**明显的下降**（变冷趋势"
 else:
     trend_text = "呈现**轻微下降**趋势"
 
