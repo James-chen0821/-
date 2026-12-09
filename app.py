@@ -13,7 +13,8 @@ st.markdown("本看板用于展示和分析邯郸地区长期的气候变化趋�
 def load_data():
     file_path = "handan.csv"
     if os.path.exists(file_path):
-        df = pd.read_csv(file_path)
+        df = pd.read_csv(file_path，
+        encoding="gbk")
         return df, True
     else:
         np.random.seed(42)
