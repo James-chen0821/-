@@ -152,13 +152,6 @@ st.subheader("🎯 气温与降水量相关性散点图")
 st.markdown("通过散点图可以观察邯郸市气温与降水之间是否存在某种关联（每个点代表一年）。")
 
 # 使用 Streamlit 原生散点图绘制
-st.scatter_chart(
-    data=filtered_df,
-    x="年平均气温(℃)",
-    y="年降水量(mm)",
-    color="#1f77b4" # 给点一个好看的主题蓝
-)
-
 # 简单的数据相关性提示
 # 计算皮尔逊相关系数 (-1 到 1 之间)
 correlation = filtered_df["年平均气温(℃)"].corr(filtered_df["年降水量(mm)"])
@@ -168,3 +161,24 @@ elif correlation < -0.3:
     st.info(f"💡 分析提示：气温与降水呈现**弱负相关**（系数 {correlation:.2f}），说明气温偏高的年份，降水量可能偏少。")
 else:
     st.info(f"💡 分析提示：气温与降水呈现**无明显线性相关**（系数 {correlation:.2f}），说明降水受气温影响较小，受其他气象因素（如大气环流）影响更大。")
+# 需要引入 Altair 库（如果文件开头没写的话，加上这一句）
+import altair as alt
+
+# ...（前面的 st.subheader 和 st.markdown 保持不变）...
+
+# 使用 Altair 绘制高级散点图
+scatter_plot = alt.Chart(filtered_df).mark_circle(size=100, color='#1f77b4').encode(
+    x=alt.X('年平均气温(℃)', scale=alt.Scale(zero=False)), # zero=False 让坐标轴从数据附近开始，不强制从0开始，更容易看清分布
+    y=alt.Y('年降水量(mm)', scale=alt.Scale(zero=False)),
+    # 核心魔法在这里：定义悬浮框显示的内容
+    tooltip=[
+        alt.Tooltip('年份:O', title='年份'), 
+        alt.Tooltip('年平均气温(℃):Q', title='气温(℃)'), 
+        alt.Tooltip('年降水量(mm):Q', title='降水量(mm)')
+    ]
+).interactive() # 开启交互模式，允许鼠标滚轮缩放、拖拽
+
+# 显示图表
+st.altair_chart(scatter_plot, use_container_width=True)
+
+# ...（下面的 correlation 计算和 st.info 保持不动）...
