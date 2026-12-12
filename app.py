@@ -130,11 +130,11 @@ mean_precip = filtered_df["年降水量(mm)"].mean()
 
 # 判断趋势词汇
 if temp_diff > 0.5:
-    trend_text = "呈现较为**明显的上升**（变暖）趋势"
+    trend_text = "呈现较为**明显的上升（变暖）**趋势"
 elif temp_diff > 0:
     trend_text = "呈现**轻微上升**趋势"
 elif temp_diff < -0.5:
-    trend_text = "呈现较为**明显的下降**（变冷趋势"
+    trend_text = "呈现较为**明显的下降（变冷）**趋势"
 else:
     trend_text = "呈现**轻微下降**趋势"
 
@@ -146,3 +146,25 @@ summary_text = f"""
 2. **降水特征**：该时段内，年平均降水量为 **{mean_precip:.1f} mm**。其中，降水量最高出现在 **{max_precip_year}年**，达到了 **{max_precip_val:.1f} mm**，表现出明显的年际波动特征。
 """
 st.success(summary_text)
+# ================= 8. 气温与降水相关性散点图 =================
+st.divider()
+st.subheader("🎯 气温与降水量相关性散点图")
+st.markdown("通过散点图可以观察邯郸市气温与降水之间是否存在某种关联（每个点代表一年）。")
+
+# 使用 Streamlit 原生散点图绘制
+st.scatter_chart(
+    data=filtered_df,
+    x="年平均气温(℃)",
+    y="年降水量(mm)",
+    color="#1f77b4" # 给点一个好看的主题蓝
+)
+
+# 简单的数据相关性提示
+# 计算皮尔逊相关系数 (-1 到 1 之间)
+correlation = filtered_df["年平均气温(℃)"].corr(filtered_df["年降水量(mm)"])
+if correlation > 0.3:
+    st.info(f"💡 分析提示：气温与降水呈现**弱正相关**（系数 {correlation:.2f}），说明气温偏高的年份，降水量可能偏多。")
+elif correlation < -0.3:
+    st.info(f"💡 分析提示：气温与降水呈现**弱负相关**（系数 {correlation:.2f}），说明气温偏高的年份，降水量可能偏少。")
+else:
+    st.info(f"💡 分析提示：气温与降水呈现**无明显线性相关**（系数 {correlation:.2f}），说明降水受气温影响较小，受其他气象因素（如大气环流）影响更大。")
